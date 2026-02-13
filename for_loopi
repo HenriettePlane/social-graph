@@ -1,0 +1,41 @@
+idegree <- NULL
+iconstraint <- NULL
+icentrality <- NULL
+authid <- NULL
+date2 <- NULL
+local_metrics_i <- data.frame(idegree, iconstraint, icentrality, authid, date2)
+
+datesi <- sort(unique(rfcpanel$date2))
+# This is the for loop that extracts and calculates the data for each period
+for (i in 10:34){
+	
+	day1 <- datesi[(i-9)]
+	day2 <- datesi[i]
+
+	## Subsetting the date to the right period.
+	subset1 <- subset(rfcpanel, day1 <= date2)
+	period_set <- subset(subset1, date2 <= day2, select=c(authid, rfc))
+
+	## Building a Graph ##
+	# this builds a graph by assuming coauthorship on a draft is a network tie
+	# There graph will be undirected and there are no loops
+	df_period <- data.frame(period_set$authid, period_set$rfc)
+	M <- as.matrix(table(df_period))
+	Mrow <- M %*% t(M)
+	g <- graph.adjacency(Mrow, weighted=NULL, mode="undirected", diag=FALSE)
+
+	## Local Metrics ##
+	# this block sets the local metrics of the 
+	# vertices as vertex attributes
+	V(g)$idegree <- degree(g)
+	V(g)$iconstraint <- constraint(g)
+	V(g)$icentrality <- betweenness(g)
+	V(g)$authid <- V(g)$name
+	V(g)$date2 <- toString(day2)
+
+	# this returns vertex attributes as a data frame
+	local_metrics2 <- as.data.frame(vertex.attributes(g))
+	local_metrics_i <- rbind(local_metrics_i, local_metrics2)
+
+
+}

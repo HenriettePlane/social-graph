@@ -1,0 +1,9 @@
+# this file contains steps to  extract regression output
+
+sink("regressionDegreeNonTreatment")
+> sink()
+> sink("regressionDegreeNonTreatment.txt")
+> fixed <- plm(series~degree+rfc+wg+order+constraint, data=currentSet, model = "within")
+> summary(fixed)
+> fixed2 <- plm(series~degree+rfc+wg+order+constraint, data=currentSet, model = "within", effect="twoways")
+> 

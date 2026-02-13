@@ -1,0 +1,52 @@
+\select@language {english}
+\contentsline {chapter}{\numberline {1}Introduction}{6}
+\contentsline {section}{\numberline {1.1}Outline}{8}
+\contentsline {chapter}{\numberline {2}The Internet Engineering Task Force}{10}
+\contentsline {section}{\numberline {2.1}Organization}{11}
+\contentsline {subsection}{\numberline {2.1.1}Areas and Working Groups}{11}
+\contentsline {subsection}{\numberline {2.1.2}Request For Comments}{13}
+\contentsline {section}{\numberline {2.2}The Experiment}{15}
+\contentsline {subsection}{\numberline {2.2.1}Individual Submissions versus Working Group Drafts}{17}
+\contentsline {chapter}{\numberline {3}Theory and Hypotheses}{18}
+\contentsline {section}{\numberline {3.1}Incentives to Participate}{19}
+\contentsline {subsection}{\numberline {3.1.1}Factors that Influence the Signaling Incentive}{20}
+\contentsline {section}{\numberline {3.2}Meritocracy }{22}
+\contentsline {subsection}{\numberline {3.2.1}Reputation and Status}{23}
+\contentsline {chapter}{\numberline {4}Data and Methods}{25}
+\contentsline {section}{\numberline {4.1}Data}{25}
+\contentsline {section}{\numberline {4.2}Matching and Selection}{26}
+\contentsline {subsection}{\numberline {4.2.1}Time}{27}
+\contentsline {subsection}{\numberline {4.2.2}Order}{27}
+\contentsline {subsection}{\numberline {4.2.3}Number of IDs}{28}
+\contentsline {subsection}{\numberline {4.2.4}Working Group Membership}{28}
+\contentsline {chapter}{\numberline {5}The IETF Social Graph}{30}
+\contentsline {section}{\numberline {5.1}Constructing the Graph}{30}
+\contentsline {subsection}{\numberline {5.1.1}Determining the Time Frame}{31}
+\contentsline {subsection}{\numberline {5.1.2}Converting Drafts to Network Ties}{32}
+\contentsline {section}{\numberline {5.2}Selecting Observations}{33}
+\contentsline {section}{\numberline {5.3}The Network over Time}{36}
+\contentsline {section}{\numberline {5.4}It`s a Small World}{38}
+\contentsline {chapter}{\numberline {6}Four Models}{41}
+\contentsline {section}{\numberline {6.1}variables}{41}
+\contentsline {subsection}{\numberline {6.1.1}startDate}{42}
+\contentsline {subsection}{\numberline {6.1.2}startDegree}{43}
+\contentsline {section}{\numberline {6.2}Exerting Effort}{44}
+\contentsline {subsection}{\numberline {6.2.1}Data}{45}
+\contentsline {subsection}{\numberline {6.2.2}Results}{46}
+\contentsline {section}{\numberline {6.3}Producing new Drafts}{46}
+\contentsline {subsection}{\numberline {6.3.1}Data}{48}
+\contentsline {subsection}{\numberline {6.3.2}Results}{48}
+\contentsline {section}{\numberline {6.4}Making new Connections}{51}
+\contentsline {subsection}{\numberline {6.4.1}Data}{51}
+\contentsline {subsection}{\numberline {6.4.2}Results}{51}
+\contentsline {section}{\numberline {6.5}Spanning Boundaries}{55}
+\contentsline {subsection}{\numberline {6.5.1}Data}{56}
+\contentsline {subsection}{\numberline {6.5.2}Results}{56}
+\contentsline {chapter}{\numberline {7}Discussion}{58}
+\contentsline {section}{\numberline {7.1}Exerting Effort}{58}
+\contentsline {section}{\numberline {7.2}Producing new Drafts}{58}
+\contentsline {section}{\numberline {7.3}Making new Connections}{59}
+\contentsline {section}{\numberline {7.4}Spanning Boundaries}{60}
+\contentsline {chapter}{\numberline {8}Conclusion}{61}
+\contentsline {chapter}{Bibliography}{65}
+\contentsline {chapter}{\numberline {A}The Three Year Social Graph}{70}

@@ -1,0 +1,15 @@
+authMaker <- function(auth, dates){
+	auth <- auth[order(auth$date2),]
+	newDate <- min(unique(auth$date2))
+	endDate <- max(unique(auth$date2))
+	iNew <- match(newDate, dates)
+	date2 <- dates[iNew:10]
+	period <- c(1:10)
+
+	serCnt <- c(1:10) 	# series
+	rfcCnt <- c(1:10) 	# RFC
+	wgCnt <- c(1:10)		# working group	
+
+	series <- c(1:10)
+	rfc <- c(1:10)
+	wg <- c(1:10)

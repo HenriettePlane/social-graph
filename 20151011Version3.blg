@@ -1,0 +1,57 @@
+This is BibTeX, Version 0.99d (TeX Live 2015)
+Capacity: max_strings=35307, hash_size=35307, hash_prime=30011
+The top-level auxiliary file: 20151011Version3.aux
+The style file: plain.bst
+Database file #1: ThesisBib.bib
+Warning--entry type for "hadoop2015apache" isn't style-file defined
+--line 11 of file ThesisBib.bib
+Warning--to sort, need author or key in hadoop2015apache
+Warning--empty journal in borjas2005labor
+Warning--there's a number but no volume in colfer2010mirroring
+Warning--empty journal in davidson2004econometric
+Warning--empty journal in dibona1999open
+Warning--empty journal in foucault1977discipline
+Warning--empty journal in lakhani2003hackers
+Warning--empty journal in lerner2000simple
+You've used 41 entries,
+            2118 wiz_defined-function locations,
+            734 strings with 10193 characters,
+and the built_in function-call counts, 12253 in all, are:
+= -- 1253
+> -- 469
+< -- 3
++ -- 196
+- -- 144
+* -- 828
+:= -- 2051
+add.period$ -- 121
+call.type$ -- 41
+change.case$ -- 195
+chr.to.int$ -- 0
+cite$ -- 49
+duplicate$ -- 461
+empty$ -- 999
+format.name$ -- 144
+if$ -- 2522
+int.to.chr$ -- 0
+int.to.str$ -- 41
+missing$ -- 39
+newline$ -- 205
+num.names$ -- 80
+pop$ -- 169
+preamble$ -- 1
+purify$ -- 154
+quote$ -- 0
+skip$ -- 349
+stack$ -- 0
+substring$ -- 893
+swap$ -- 63
+text.length$ -- 3
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 164
+warning$ -- 8
+while$ -- 136
+width$ -- 43
+write$ -- 429
+(There were 9 warnings)

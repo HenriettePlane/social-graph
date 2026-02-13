@@ -1,0 +1,593 @@
+\documentclass[12pt, oneside]{report}   	% use "amsart" instead of "article" for AMSLaTeX format
+\usepackage{geometry}                		% See geometry.pdf to learn the layout options. There are lots.
+\geometry{a4paper}                   		% ... or a4paper or a5paper or ... 
+%\geometry{landscape}                		% Activate for rotated page geometry
+%\usepackage[parfill]{parskip}    		% Activate to begin paragraphs with an empty line rather than an indent
+\usepackage{graphicx}				% Use pdf, png, jpg, or eps§ with pdflatex; use eps in DVI mode
+		
+\graphicspath{ {images/} }
+\usepackage{csvsimple}	
+\usepackage{wrapfig}								% TeX will automatically convert eps --> pdf in pdflatex		
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{placeins}
+\usepackage{caption}
+\usepackage{appendix}
+\usepackage{afterpage}
+\usepackage[nottoc,notlot,notlof]{tocbibind}
+\usepackage{mathtools}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\renewcommand{\baselinestretch}{1.5}
+
+\newcommand\blankpage{%
+    \null
+    \thispagestyle{empty}%
+    \addtocounter{page}{-1}%
+    \newpage}
+
+\newcounter{quotecount}
+
+\newcommand{\MyQuote}[1]{\vspace{1cm}\addtocounter{quotecount}{1}%
+     \parbox{10cm}{\em #1}\hspace*{2cm}(\arabic{quotecount})\\[1cm]}
+
+%\usepackage{cite}
+
+%SetFonts
+
+%SetFonts
+
+
+\title{Advertising in the Bazar}
+\author{Jet van Genuchten}
+\date{\today}							% Activate to display a given date or no date
+
+\begin{document}
+\input{extraPages/20150813TitlePage}
+\afterpage{\blankpage}
+\chapter*{Abstract}
+Open innovation is creating new knowledge or inventing new technologies and sharing both the effort of production and the benefit of the results with everyone, free of charge. The succes of many forms of open innovation, from the open source Hadoop Distributed File System to the website wikipedia, contradicts the paradigm that innovation needs to be proprietary in order to create an incentive to innovate. This study focusses on one aspect of open innovation: the transparency around individual contributions.
+Being visible to a community of relevant peers is a selective benefit of open innovation. It is selective because innovation within firms is based on protecting the work of the inventors, rather than broadcasting it for anyone to see. And open innovation provides a benefit to its participants because it allows the creators of new knowledge and technologies to advertise their skills to a wide audience. These two elements give openness an important role in the functioning of open innovation. The main question of this study is what happens when openness is decreased through a reduction in the visibility of individual contributions. It finds that participants exert less effort when their contributions are less visible. Collaborators also are less likely to span boundaries after their contributions have been invisible. These findings show that the open part of open innovation is more than an ideological choice: it is an incentive to join and a cornerstone for meritocratic organization.
+ 
+
+\chapter*{Declaration}
+I declare that I have written this thesis without any help from others and without the
+use of documents and aids other than those stated below. I have mentioned all used
+sources and cited them correctly according to established academic citation rules. I am
+aware that otherwise the Senate is entitled to revoke the degree awarded on the basis of
+this thesis.
+
+\vspace{2cm}
+Berlin, \today
+
+
+\chapter*{Acknowledgements}
+I want to thank my advisor Ben Fabian for agreeing to be my supervisor and for his suggestions on analyzing the social network of the IETF. 
+
+I want to thank Marije Kuin, Sam Quax and Claas St{\"u}demann for their feedback on the near final version of my thesis. Their questions and comments helped me see under-defined concepts and errors in my logic that reading through my own work had made me blind for. 
+
+I am especially grateful to professor Lee Fleming for providing me with a very rich data set and for taking the time to give feedback and guidance on my work when I was in Berkeley. It was inspiring to work with him and I feel like I have learned more about science during those ten minute feedback sessions in the Fung Institute than I have learned in many a course in my academic career.
+
+Lastly, I want to thank my mom and dad for supporting me throughout my adventures abroad. I could not have written this thesis if it wouldn't have been for them, and I would not have dared to travel so far if I didn't know that they are there to catch me if I fall. 
+
+\maketitle
+\clearpage
+\tableofcontents
+\listoffigures
+ 
+\listoftables
+\chapter{Introduction}
+How is it possible that a group of unpaid volunteers without formal contracts or hierarchy manages to set standards that nearly every tech company in the world follows? This question, along with similar questions like `Why do talented engineers volunteer their time to produce nonproprietary software?' and `How can Ubuntu compete so well with firm produced operating systems?' are in the back of many a researchers' mind as they try to explain how open innovation can exist when it contradicts the traditional paradigm that the inventions must be proprietary in order to incentivize individuals and firms to innovate \cite{baldwin2011modeling, lerner2000simple}.
+
+Open innovation, to paraphrase Baldwin and von Hippel \cite{baldwin2011modeling}, is a form of inventing new technologies and creating new knowledge where all information related to the invention is a public good. A public good is non-rivalrous and non-excludable. Open source is the most well known form of open innovation, where many engineers collaborate online to create software for many different purposes. But the process of jointly designing systems and creating knowledge is broader then just this category. Wikipedia is a good example of open collaboration that is not aimed at producing software. The Internet Engineering Task Force (IETF) is another example of an open innovation community that is not focussed on directly writing software, though its work is closely related to this field. Because of the similarities between the different forms of open innovation, literature on open source will be used to explain phenomena that can be observed in the broader field of open innovation.
+
+Open innovation communities have produced some of the worlds most commonly used software, such as the distributed computing software Hadoop \cite{hadoop2015apache}, despite formal organization or direct financial rewards for participants \cite{von2006promise, fleming2007brokerage}. An open innovation community is, in the words of Fleming and Waguespack\cite{fleming2007brokerage}: ``a group of unpaid volunteers who work informally, attempt to keep their processes of innovation public and available to any qualified contributor, and seek to distribute their work at no charge''. 
+
+Eric Raymond \cite{raymond1999cathedral}, in his famous book ``the Cathedral and the Bazar'' compares these communities to Bazars, where many small groups share a wide and flat area, all yelling and moving around chaotically, until slowly a functioning product emerges because, as Raymond proposes, ``given enough eyes, all bugs are shallow''. He contrasts the bazar like nature of open source with the cathedral of classic software development, where a large product is developed within a firm in a structured and planned matter.
+
+One aspect that distinguishes open innovation from its classic counterparts is its transparency with regards to individual contributions. This distinction adds a selective benefit to participating in open source, as it allows engineers to advertise their skills to the rest of the community in ways that are impossible in proprietary software development. Raymond \cite{raymond1999cathedral} describes that giving credit where credit is due is one of the cornerstones of open source, noting that ``Surreptitiously filing someone's name off a project is, in cultural context, one of the ultimate crimes''.  
+
+The topic of this study is what results from this `ultimate crime' being committed, and a cornerstone of the community is removed, which leads to the central research question: 
+\begin{quote}
+What effect does a decrease in transparency around individual contributions have on the participants in open innovation?
+\end{quote}
+The visibility of individual input has an impact on two important aspects of open innovation: it enables a meritocratic form of organization \cite{roberts2006understanding, fleming2007brokerage} and it provides an incentive to participate. Building a good reputation in the community is a payoff in itself as well as a means to achieve career goals \cite{lerner2000simple}.  These two aspects bring up the following sub questions:
+\begin{quote}
+\begin{enumerate}
+\item How does a decrease in the visibility of individual contributions affect individual behavior?
+\item How does a decrease in the visibility of individual contributions affect the social status of participants?
+\end{enumerate}
+\end{quote}
+Previous research on this topic has mainly analyzed the effect of transparency in contexts where all contributions were equally visible. This study has a new angle, in the form of a natural experiment in which the visibility of individual contributions is randomly decreased for some participants. It offers new insights in two ways: first, the random variation in visibility offers a test that is unique to the field of open innovation. Second, the data is observational rather than self-reported which distinguishes it from other studies on this topic.
+
+\section{Outline}
+The empirical part of this paper is supported by data on the Internet Engineering Task Force (IETF), an open innovation community that sets standards to make the Internet work better. Nearly every organization in the world follows these standards, even though the IETF is not an official organization. The nature of this community will be explained in more depth in chapter two.
+Chapter three explains the theory of signaling and social status and contains the hypothesis that can be derived from it. Chapter four describes the data in more depth and indicates which transformations have been used to generate the variables used in the models. With the basics of the data explained, chapter five provides an analysis of the IETF community from a social network standpoint. This provides the context for the analyses of individual effects that is the topic of this paper, which are described in chapter six. Chapter seven discusses the results of this analysis and chapter eight draws a conclusion and gives ideas for further research.
+%Chapter three will delve into the nature of this community by looking at it though the lens of social network analysis. This will provide the empirical tests with a context and will help in discussing their results. 
+
+%Section four contains the hypotheses that can be derived from this framework. In section five and six the data, methods and results used in the empirical tests of these models will be explained. Section seven and eight will discuss the findings of the previous paragraphs and draw conclusions about the importance of information about participants in open source.
+
+
+\chapter{The Internet Engineering Task Force}
+The Internet Engineering Task Force (IETF) has a single goal: to make the Internet work better \cite{harris2001tao}. It works towards this by writing protocols and recommendations for sending and receiving email, safely making electronic cash transfers, and for doing everything else that involves transmitting information across the World Wide Web. 
+
+The IETF has its background in US government organizations that developed the precursors of the Internet, where engineers were working on developing protocols to create a well functioning network. It was established in 1986 and had its first meeting in San Diego, California \cite{bradner2003ietf}. The IETF is comprised of engineers who voluntarily devote their time and effort to help achieve its goal. Like other open innovation communities, the IETF has a very meritocratic culture, where the best ideas are determined through consensus before they become the protocols everyone can use \cite{bradner2003ietf}.  
+
+\section{Organization}
+The IETF is neither a formal organization nor a legal entity. The Internet Society, a nonprofit that exists to making the Internet benefit mankind, is the formal organizer of the IETF \cite{bradner2003ietf}. The IETF can be described as a ``loosely self-organized group of people who contribute to the engineering and evolution of Internet technologies'' \cite{harris2001tao}. There is no formal membership; subscribing to a mailing list or attending a meeting are the means of participation. This means that anyone can join. There is no barrier to submitting drafts for protocols. Despite this lack of formal barriers, the IETF has a very practical barrier to entry:  A participant must convince the other engineers that their proposal is truly the best. The IETF writes highly technical and specialized the protocols. This forms a very real barrier to entry for most laymen to participate in any meaningful way.
+
+\subsection{Areas and Working Groups}
+The work of the IETF is spread across eight different areas which are run by area directors (ADs). These areas include: routing, the Internet, security, real time applications and infrastructure, operations and management, and a general area for topics that are not covered under the other areas. The area directors and The IETF chair form the Internet Engineering Steering Group (IESG). The  organizational structure of the IETF is depicted in Figure \ref{fig:ietfOrg}.
+
+\begin{figure}[h]
+\includegraphics[width=\textwidth]{ietf} 
+\caption{Organizational Structure of the IETF\label{fig:ietfOrg}}
+\end{figure}
+The protocols that the IETF produces are written within Working Groups (WGs) that fall under different area's. 
+WGs are playfully referred to as``mailing lists with some adult supervision''\cite{harris2001tao}. The `adult supervision' is provided by working group chairs. There are generally between one and three chairs per group. Chairs are tasked with ensuring that the group fulfills its charter. The charter is a list of goals that was written when the working group was founded. Chairs ensure that the charter is fulfilled by setting milestones, appointing authors to write drafts, and determining when a goal has been achieved. Most of the work of a WG takes place on the mailing list and during IETF meetings, but it is also possible to schedule an extra meeting if the situation asks for it\cite{harris2001tao}. Consensus on the mailing list is a prerequisite for any decision a working group makes, even when there is consensus among live participants at a meeting. It is up to the WG chairs to decide if there is consensus.
+
+\subsection{Request For Comments}
+The protocols the IETF produces to make the Internet work better are called `Request For Comments', or RFC. The name is derived from the informal process of correspondence between computer scientists in the sixties \cite{mowery2002internet} and reflects the fact that a static protocol is only valid for a limited amount of time in the dynamic environment of the Internet.
+
+The production of these RFC's follows a process that is in the middle between academic publishing and open innovation. This fits the nature of the manuscripts. An RFC can be anything between a natural language text written for people, like RFC4677, which is the latest version of the `Tao of the IET', and a very technical text like RFC727, which describes a protocol for forcibly logging out users in case of a runaway process. In both cases the publication process should include checks to determine if what the RFC states is correct or true, which is what peer review does, and if the proposed protocol is the best option available at that time, which is akin to the discussions and bug reports of open source development.
+
+\begin{figure}[h]
+\includegraphics[width=\textwidth]{pub} 
+\caption{RFC Publishing Process \label{fig:rfc} \protect\footnotemark}
+\end{figure}
+\footnotetext{Made after Simcoe and Wagueaspack \cite{simcoe2011status}}
+
+Before a document can become a Request For Comments it needs to be submitted to the IETF as an Internet Draft (ID). The Internet Draft is then posted to the IETFs public web server, where it is accessible for six months. The content of the draft is discussed on the different mailing lists of the IETF and possibly during a session in an IETF meeting. Once consensus has been reached about the content of a draft, it is sent to the IESG, in case of a working group draft, or to the RFC editor, in case of an individual draft. When the IESG receives a WG draft, it issues a `last call' on the draft to the entire IETF. If any serious flaws are discovered, the draft will be sent back to the working group, otherwise it will continue to publication. Here, a draft can either become a `standards track' or a `non-standards track' RFC. The publication process is visualized in Figure \ref{fig:rfc}.
+
+Only standards track RFC are the official recommendations of the IETF. Because of this only working group submission can become a standards track RFC, as they are usually chartered with producing a standard for a specific topic. The RFC publication process is visualized in Figure \ref{fig:rfc}.
+
+A draft can go through many revisions before it becomes an RFC, and each separate draft within this series of revisions has its own unique name. For clarity, all drafts within the same series are considered part of the same Internet Draft or RFC, and each unique draft within a series of ID's is called revision\footnote{Simcoe and Waguespack\cite{simcoe2011status} used this system in their analysis and for clarity the same names will be used here}.
+
+\section{The Experiment}
+In 1999 the IETF secretariat created a natural experiment by introducing the use of \textit{`et al.'} in ID announcements of drafts with several authors. An ID announcement is a message that gets sent out to the ID announce mailing list every time a new draft or revision is submitted. There are usually several announcements a day sent out to everyone who is subscribed to this list. The frequency of emails makes it unlikely that the average subscriber will take the time to look past the announcement of a draft to find the complete list of authors, which was listed within the draft itself. \cite{simcoe2011status} .
+
+The need for the use of \textit{`et al.'}came from the increasing number of submissions the organization received, while the administrative staff did not grow. Figure \ref{fig:etal} shows the occurrence of this `treatment' per number of authors on a draft. When \textit{`et al.'} is used, non-first authors are obscured from the announcement. The introduction of a means to relieve the burden the administrative staff had to deal with caused an unintentional natural experiment to occur where the visibility of participants was randomly varied.
+
+
+
+\begin{figure}[h]
+\includegraphics[width=\textwidth]{etalUse} 
+\caption{Use of `et al.' per Number of Authors \label{fig:etal}}
+\end{figure}
+
+
+The experiment randomly lowers the visibility of certain authors, while keeping all other factors, such as quality and social position, constant. This creates a way to test the effect the visibility of individual contributions has on the participants in the IETFs open innovation process.
+
+\FloatBarrier
+\subsection{Individual Submissions versus Working Group Drafts}
+There is a difference in audience between a working group draft and an individual submission. If a draft is a working group draft, then the ID is also discussed and announced in the working group list. This is a much more focused target audience than the general ID announce list.  For working group ID's the authors of the draft are also quite visible throughout the process of revising it. They are spearheading the development and should be actively involved in the discussions on the reading list. This means that for working group drafts, we can assume that authors' work is observed by an interested and relevant audience. 
+
+Individually submitted drafts have a less clear forum of discussion. It is possible that individual drafts are discussed on a working group mailing list, or on a separate mailing list moderated by the authors, but this is less easy to observe and there is more variance in the possible media on which the draft is discussed.
+
+The difference between individual submissions and working group drafts means that the random variance in visibility can be expected to have different effects. Individual submitters should suffer more from being obscured, as they are already less visible to a broad audience than working group members. How this difference is tested will be explained in the methods section.
+
+
+\FloatBarrier
+\chapter{Theory and Hypotheses}
+\label{sec:TandH}
+Open innovation is different from classic modes of production in many ways. There are no trade secrets, no contracts, no patents and no formal hierarchy. The lack of secrets allows the community to have abundant information about the contributions of its members. The open model allows for a very flat and meritocratic form of organization, since the quality of a participant can be assessed by the quality of her contributions. It also helps to explain the somewhat confusing phenomenon that talented engineers appear to work without a direct monetary payoff. The natural experiment in the IETF provides a great test to see if a reduction in this openness affects the functioning of the meritocracy or the behavior of the individual participants. This section will provide the theoretical framework for answering the question:
+\begin{quote}
+What effect does the transparency around individual contributions have on the participants in open innovation?
+\end{quote}
+and subquestions:
+\begin{quote}
+\begin{enumerate}
+\item How does the visibility of individual contributions affect the social status of participants?
+\item How does the visibility of individual contributions affect individual behavior?
+\end{enumerate}
+\end{quote}
+
+\section{Incentives to Participate}
+The Tao of the IETF explicitly states that the purpose of writing an Internet Draft is not to `get your name (or even worse, your companies name) on a document'\cite{harris2001tao}. The need to state this explicitly in itself already indicates that advertising is not an unthinkable motive for publishing ID's. It also introduces a question that is very popular in contemporary research on open innovation: What motivates talented engineers to work for free? 
+
+Lerner and Tirole \cite{lerner2000simple} divide the payoffs from working on open source projects into two categories: The first category contains the immediate benefits from participating. These can be the use value of the invention, the solution to a problem or simply the joy of working on an intellectually stimulating project. An example of this woud be participating in the design of a set of icons that can be used in mobile applications. A participant who is developing an app can have high use value for these icons, but can also enjoy the creative process that is associated with graphically representing actions we take in every day life. Baldwin and von Hippel \cite{baldwin2011modeling} modeled these gains to show that they alone can be sufficient for an open mode of production in the case of non-rival collaborators, low communication cost and modular products.
+
+The second benefits of open innovation are the delayed rewards participants receive in the form of career advancement and ego gratification when they have greater visibility in a specific network \cite{lerner2000simple}. These second incentives are both reliant on the visibility of the participant and difficult to distinguish without further information about the participants. So they are named under the single heading of the signaling incentive. This magnitude of this incentive is one of the core factors this study aims to measure. If the incentive has a high impact relative to other rewards, a random decrease in visibility can be expected to have a significant effect on the behavior of participants. 
+
+\subsection{Factors that Influence the Signaling Incentive}
+\label{sec:effort}
+The impact of signaling incentive is magnified under the following three conditions: First, when performance is more visible to the relevant audiences. Second, when effort has a higher impact on performance, and third when performance is more informative about talent \cite{lerner2000simple, holmstrom1999managerial}. In the IETF, all three conditions are present. The relevant audiences in the IETF are other engineers who work within the same specific field. These engineers have specialized knowledge about the field that they are working in. This expertise has two effects: First, The engineers are better able to assess another engineers' performance. Second, the author of a draft, especially within a working group, signals quality to a relevant peer group. The engineers reading and commenting on their work will most likely work in the sector that the author is employed in or seeks new employment in. This means that the signals are sent to a target group that is likely to be interested in them and capable of assessing their value. The effort an engineer exerts and the talent that they have can be observed by looking at the number of contributions they make (effort) and the wuality of those contributions (talent).
+
+The transparency with regards to individual contributions adds a payoff to participants that they do not receive in classic settings. The openness of information about the nature of the product and the production process around it allows the innovators to showcase much more clearly how competent they are. An engineer who worked for a large firm will not be allowed to share her complete process of producing an innovation with a new prospective employer. In open innovation the entire process is visible. This adds a premium to producing high quality work: suddenly exerting effort to write well thought out code moves beyond the project itself. The payoff from writing the program is bigger than the use value for the producer; it provides her with an opportunity to showcase her abilities. 
+
+The visibility of the innovation process also provides a negative incentive to produce good quality work. An open innovation community is many ways a Panopticon, a term popularized by Foucault \cite{foucault1977discipline} to describe a power structure in which all participants behave because they know their behavior is observed by others. With these incentives in mind, the first hypothesis can be formulated:
+
+\MyQuote{Authors who are visible will exert more effort than authors who are invisible.} 
+This hypothesis will be measured by looking at the number of revisions an author writes of a draft, as will be explained further in paragraph \ref{sec:effortMod}.
+
+If visibility influences the motivation a participant has to exert effort, it can also reach further than the specific project in which the author is more or less visible. It can affect the propensity to produce new drafts. This effect can go in two directions: On the one hand it can motivate the author to write another draft, because the current project has not helped him to reach a sufficient level of visibility within the community. On the other hand the lack of visibility can be demotivating causing the engineer to drop out of the community for lack of recognition. The second hypothesis in this study is therefore formulated as a check to see if either effect is present:
+
+\MyQuote{Authors who are invisible as an author on their first draft will have different tendencies in producing another draft in later periods than their visible counterparts.}
+
+If authors who are invisible produce less drafts in later periods this can be seen as an indicator of the demotivating effect of invisibility. If authors produce more drafts it indicates a high level of motivation to be recognized within the community.
+
+
+
+\section{Meritocracy }
+The core ideal of a meritocracy is that people advance based on merit. Merit is based on an individuals' proven quality of work and exerted effort. Other attributes, such as age, college degrees or gender should not matter. Those who produce the best quality work should advance the fastest and the farthest. In practice, this ideal leaves a number of questions unanswered. What is the highest quality of work? And how is `work' in itself defined? In open innovation communities one aspect of work is clear: The contributed code, or in the case of the IETF, the contribution to Internet Drafts. A second aspect is more difficult to measure: The ability to persuade or convince others of the quality of a contribution. It is not always unambiguous what makes a contribution good or better than another. This is one of the reasons for working group sessions during IETF meetings. Here the floor is open for debate on which ideas are the best, with a quicker cycle of response than on the mailing list. When the best idea surfaces consensus on the mailing list determines if it becomes part of the drafted standard.
+The third aspect of work comes into play when an individual reaches a leadership position. Recognizing good contributions, responding quickly, sending out new versions on time and when they have progressed enough is a skill. Raymond \cite{raymond1999cathedral} attributes much of Linus Torvalds \footnote{Linus Torvald is the creator of the operating system Linux and the version control system Git} success to his ability to release new versions at the right time and keeping his contributor base satisfied. This again is a skill that is more difficult to objectively assess. Different groups can disagree about the choices a leader makes, in some cases leading to forking off projects if too large a part of the base disagrees with a particular direction or style of the leader. 
+
+\subsection{Reputation and Status}
+\label{sec:con}
+Because it is so difficult to have one single objective standard of quality, communities rely on reputation and status to fill in for this lack of perfect information. Reputation matters for trust, for assessing quality and deciding to work with another participant. Reputation has two effects: First, The reputation of a producer, for example an author of an Internet Draft, affects the reception of the product \cite{simcoe2011status, azoulay2013matthew}. Second, the reputation of the producer affects the producer himself, as was posited by Merton \cite{merton1968science}. According to Merton, the status of an author does not just affect a scientist in the reception of his work, but high status scientists also attract more resources, which has a self amplifying effect as this leads to producing higher quality work and thus raising the status of the scientist. 
+ %because they are more difficult to find for possible other co-authors. Being visible as an author is a way to advertise the presence and skill of and engineer, which will make it more likely to be approached for other projects in the future.
+
+Understanding the value of reputation, the following two hypotheses can be formulated:
+
+\MyQuote{Authors whose contributions are less visible will have less new connections when writing a new draft than their more visible counterparts.}
+
+This hypothesis rests on a number of assumptions. First, authors approach each other to become co-authors based on seeing each other as an author on another draft. Second, this mechanism is important enough compared to other ways of finding each other (for instance via word-to-mouth) that a decrease in visibility will affect an engineers chances of becoming a co-author on another draft significantly. A positive result when testing the hypothesis will grant support to both assumptions. A negative result indicates that the in the small world of the IETF other canals for transferring information about authors are more important.
+
+Advertising presence and skill has a second effect on top of being easier to find in the present moment. Repeated showcasing of a skill builds reputation among peers. This reputation is necessary to build trust in an organization that is wary of being used for business or political interests \cite{fleming2007brokerage}. 
+ 
+\MyQuote{Invisible authors are less likely to enter new working groups than visible authors.}
+
+\chapter{Data and Methods}
+
+
+\section{Data}
+The IETF data set goes through a number of manipulations to prepare it for the analysis that follows below. This makes it difficult to provide one table of general descriptive statistics, so for each manipulated version used in a test there will be supplementary information in its respective section. Here the basics of the dataset are described, as well as the different observations that will be extracted.
+
+
+\begin{wrapfigure}[10]{l}[0pt]{6cm}
+\begin{tabular}{| l | r |}
+\hline
+\textbf{Attribute} & \textbf{N} \\
+\hline
+Rows & 86947 \\
+Authors & 7397 \\
+Drafts & 11375 \\ 
+Periods & 35 \\
+\hline
+\end{tabular}
+\caption{Attributes IETF Data}
+\end{wrapfigure}
+The original data set is a panel data set with a total of 86,947 rows, where each row represents an author on a draft. The set covers a period of 1994 to 2005 and includes observations on authors, such as name and conference attendance, and observations on drafts, such as wether the draft became an RFC and how many authors it had. Observations are grouped by intervals, where each year is divided into three periods, based on the dates of the IETF meetings. Many observations in a row characterize both the author and the draft, for example the variable \textit{`Working Group'} that indicates if a draft was a working group draft or individual submission. This tells us that an author was active in a specific working group, as well as indicating the nature of the draft. 
+
+The data  has indirect information, that becomes visible when the data is reshaped to a different unit of analysis. To reshape the data in its necessary format, a number of tools and methods were used. All calculations were done in the statistical programming language R \cite{r2013software}. Examples of data mutations are the number of revisions a draft goes through, the number of connections an author has through co-authorship, and the number of drafts an author writes. For these variables a count needs to be specified, and the dataset changes from having a row per author per draft to having one row per author or one row per draft. 
+
+
+Chapters \ref{sec:socGraph} and \ref{sec:fourMod} will describe in more detail which kind of observations are used, or which kind of variables have been defined. Each model is tested on a subset of the original set that includes those variables and observations that are relevant for that specific test. The most important attributes of the subset will be described at the beginning of each section.
+
+\section{Matching and Selection}
+In order to create a fair comparison between groups it is important that the authors differ with regards to the main independent variable, but are as similar as possible on all other variables. Chosing groups is tricky, as it exposes the experiment to selection bias. The trade offs between selecting the right groups and preventing selection bias are explained below and are further developed in the models and their results.
+
+\subsection{Time}
+The original data contains observations from 1994 to 2005. The experiment starts in 1999. That means that there are five years in which all authors are visible. These years are excluded, to assure maximum similarity between the groups of visible and invisible authors. This leaves the period of 1999 to 2005 to test the models on.
+
+This choice is also not without its own empirical challenges. From 1999 to 2001 there is a correlation between  conference attendance and visibility. Visible authors in the first two years  of the experiment have attended more conferences. Conference attendance is an observation that captures a number of different variables: Motivation to be a part of the IETF, visibility as a participant, and interest in networking in general. This variable is therefore included as a control variable in model four, which will be explained in paragraph \ref{sec:bound}. The reason to include these years, rather than just take date from 2003 onward is to keep an interesting number of observations in the set, so authors can be matched on other attributes.
+
+
+
+
+\subsection{Order}
+The first variable on which the authors are selected is the order in which they occur on the draft. The group of interest contains only authors who have a chance of becoming invisible. This means that only non-first authors are selected to test the effects of visibility on and first authors are left out. There are two assumptions behind this: First, as mentioned before, the author should have a chance of being obscured as an author, and this chance is zero for first authors. Second, first authors are assumed to have some inherently different qualities from other authors. Their position as first author is not random, which again explains why this group does not qualify to be included in the control group of visible authors.
+
+\subsection{Number of IDs}
+The second variable on which authors are selected is the number of Internet Drafts that they contribute to. To test whether an author makes new connections or joins another working group it is necessary to observe multiple drafts an author writes. The need for a second draft comes from the fact that both new connections and joining a new working group are relative variables: they need a first and a second observation to be expressed. Authors who only write one draft can also gain new connections or enter a working group as the draft they are working on might change from an individual submission to a working group one, or the draft might draw new contributors. This could happen when a visible high status author draws many new contributors. That effect confuses the outcome variable that this paper is aiming to measure. Leaving authors who only write one draft in would confuse group effects with individual effects. To solve this, only authors with more than one draft are included in the test. The selection bias that results from this choice is assumed to be the lesser of two evil. Model two measures the extend of this bias by examining the difference between visible and non visible authors in their propensity to write another draft.
+
+\subsection{Working Group Membership}
+The third variable on which authors are matched is working group membership. Working group membership is defined as being a co-author on a draft produced by a working group. Working groups are at the core of IETF organization and their structure was described in section two. The structure of working groups provides information on who sees the draft and how much organizational support there is for the authors who work on it. The process behind individual submissions is much more opaque. They might be discussed on a working group list. They might be submitted by someone who wants to say they wrote an Internet Draft and never reaches out to a larger part of the community for feedback. They might be somewhere in between but it is difficult to tell what the process behind the draft is. Because of this difference between working group drafts and individual submissions, authors are placed in matched sets so the results can be interpreted more accurately. Working group membership in this case is defined by the nature of the first draft an author writes. If it is a working group draft, the author is considered a working group member, otherwise she is an individual submitter.
+
+
+
+
+
+%The first step in constructing 
+
+
+%From the IETF dataset a total of 26 social graphs are created, three per year from1994 to 2005. Each of the twelve years is divided into three periods, based on the dates of the IETF meetings. On average, Participants spend 840 days, or seven periods, in the network. 
+\chapter{The IETF Social Graph}
+\label{sec:socGraph}
+It is important to understand the nature of the IETF social network, so that any observations on the effect of a decrease in visibility can be placed in the right context. There are a few ways in which the social structure of the IETF can be described. The IETF can be described as a network of collaborating engineers, where co-authorship on a draft is the basis of a network tie. There are other ways in which members can form ties, for example through participating in the same working group, getting acquainted at a meeting, or talking in one of the organizations chat rooms. These connections are difficult to observe and quantify. Co-authorship on a draft, on the other hand, is straightforward and observable. Two engineers share a collaborative tie when they are listed as authors on the same manuscript. This relationship of authorship on a draft is the basis for building the IETF social graph.
+
+
+\section{Constructing the Graph}
+The social graph of the IETF is constructed from the original data set. All operations on this set were preformed with the R package \textit{igraph} \cite{csardi2006igraph}. The first parameter that needs to be determined is the time participants spend in the network on average. Taking the average of all participants obscures the problem that there are many lonely nodes who only spend one period in the IETF and are not a genuine part of the network. That group drags the average down. An ideal time frame would be based on the average length of time that connected participants spend in the network. Simply filtering out authors who leave after one period would open this approach up to horrible selection bias. That is why a two step approach is used. 
+
+\subsection{Determining the Time Frame}
+In the first step, a graph is constructed based on a three year interval. The social graph is calculated for each period, using all submitted drafts from three years before that period until the start of that period. For example, an engineer who wrote two drafts, one in the period starting at 1996-03-08, with three co-authors, and one in the period starting at 1997-12-12, with two different co-authors, will have a neighborhood of five in period 1998-08-28, but a neighborhood of two in 1999-11-12. Then the biggest cluster of this graph is separated from the complete set. The data on this graph is visible in Appendix \ref{sec:graph} . The authors who are in this cluster are connected to the network and thus form a representative sample of the network as a whole. After the first step, the second step is to measure the average length of time the authors spend in the network. This is 840 days. With this knowledge a more accurate graph can be constructed in which each version of the network spans only a time frame of seven periods, or two years and four months.  A total of 26 social graphs are created, three per year from 1994 to 2005. Each of the twelve years is divided into three periods, based on the dates of the IETF meetings.
+
+\subsection{Converting Drafts to Network Ties}
+To build a social graph from publication data, a bipartite graph with two types of nodes is constructed first. Authors are one type of node and they are connected to drafts, which comprise the second category. In this graph, authors can only be connected to drafts and vice versa. One engineer cannot write another after all. From this bipartite graph an unipartite projection graph is built. Here there is only one type of nodes: People. An edge in this projection indicates co-authorship on a draft. This process is visualized in Figure \ref{fig:graph}
+
+\begin{figure}[h]
+\includegraphics[width=\textwidth]{graph} 
+\caption{Building a Social Graph\label{fig:graph}}
+\end{figure}
+
+
+The network type that is used here is a simple graph. This means that there are no loops and no double edges. The reason for this choice is the fact that the number of revisions that a draft goes through ranges from one to more than thirty in some extreme cases, so if each revision forms a tie between two authors, there will be a lot of ties. A solution for this would be to turn the number of ties into a weight for each edge, but that causes even more trouble because there is no straightforward way to turn the number of revisions or separate drafts into a weight. The process that drives the number of revisions is dependent on many factors that do not necessarily reflect on the relation between to members of the network.
+
+Allowing for double edges is left out as an option because in the case of a social network the base assumption is that a relationship is binary: Two people know each other or they don't. How well they know each other after this threshold of knowing each other in the first place is passed matters less. Thus the constructed graph is simple and unweight, and once a connection is established through collaboration, it does not matter how many revisions of the draft two authors write together, or if they write another draft in the same time frame, they only have one connection.
+
+\section{Selecting Observations}
+\label{sec:obs}
+
+\begin{table}[h]
+\csvautotabular{tables/completeGraph2.csv}
+\caption{Nodes per Graph and Sub-graph \label {tab:cgraph}}
+\end{table}
+
+Not all nodes in the network are equally valid, that is why further analysis will focus on the nodes included in the largest sub-graph in the network. There are two reasons for making this choice. 
+First, it makes sense from a qualitative perspective. There is no barrier to submitting a draft to the IETF, which means that anyone can submit a draft and show up in the network as an author. A single author draft, submitted by someone who never submits any revisions to the draft or any new drafts will show up as a lonely node, not connected to anyone. 
+
+Second, there is one sub-graph that is clearly the largest and there are few other sub-graphs that could even be relevant to look at. Table \ref{tab:cgraph} below supports this choice. It shows the number of sub-graphs with more then ten nodes, the total number of nodes in the network, the nodes in the biggest sub-graph and the number of nodes in the second largest sub-graph.
+The limit of ten nodes is chosen based on the maximum number of five authors on a draft. In a cluster of at least ten nodes the members have written at least three drafts together, which indicates that they are serious participants who are genuinely involved with the IETF.  The number of clusters with at least ten members is very small, almost all active and connected participants are part of the biggest cluster. 
+
+The biggest cluster grows in tandem with the number of people in the network.The small number of clusters with a size bigger than ten further confirms that people tend to join the largest cluster. The second biggest cluster in each complete graph never reaches a size of more than 31 people, and is substantially smaller than that in most periods. So the network can be described as one big cluster with some lonely nodes around it. In the next paragraph this big cluster will be investigated further. 
+
+\FloatBarrier
+\section{The Network over Time}
+\begin{center}
+\begin{table}[h]
+\csvautotabular{tables/subGraph2.csv}
+\caption{The Biggest Component \label{tab:sub2}}
+\end{table}
+\end{center}
+The IETF graph changes over time. It grows in size, from 203 nodes in 1996 to 2392 nodes in 2005. In Table \ref{tab:sub2} the average Degree and the Diameter of the biggest component over time are depicted. We can see that the diameter of this graph changes over time, it fluctuates, but doesn't consistently increase even though the number of nodes grows more than six times its original size in this period. The average degree increases and then slowly decreases again. The Period in which the network has a maximum average degree also sees the smallest diameter. That makes intuitive sense, as more connections between nodes increase the number of paths through which two nodes can be connected and with that the chance of a shorter path existing increases.
+
+%The different directions of the trends make theoretical sense. The diameter will stay small as long as most new members of the cluster join by collaborating with a few authors who already are connected to a larger part of the network. When new participants join on the outer edges of the cluster, and collaborate with only one established author, the average degree goes down and the diameter grows.
+
+
+\FloatBarrier
+\section{It`s a Small World}
+Small-worldliness is a network property defined as the `ratio of clustering to the average path length' \cite{singh2010small}. A Network that has small world properties is good at transferring information across the network, because the shortest path from one side of the network to the other is short, despite the size of the network itself being large. This transfer of information can happen through the different bridges between components of the network. For example, in the IETF working groups can be assumed to have dense clustering because the engineers within the working group draft multiple manuscripts in different formations. The IETF as a whole will be a small world when there are many engineers who span boundaries between the different working groups. They act as a bridge for information between different areas of expertise, enriching the network as a whole \cite{fleming2007brokerage}. 
+
+\begin{table}[h]
+\csvautotabular{tables/smallWorld3.csv}
+\caption{Observed Graphs and Erdos Renyi Simulations \label{tab:small}}
+\end{table}
+Two things are needed to calculate the small world coefficient of a network. First, the typical path length (L) must be measured. This length is defined as the number of edges in the shortest path between two vertices, for all pairs of vertices \cite{watts1998collective}. The second metric to calculate is transitivity (C) of the network, which is average the number of connections between a vertices neighbors, divided by the number of possible edges between a nodes' neighbor.
+The average path length and transitivity of each graph are then compared to a simulation of a random graph with the same number of nodes and edges. A graph displays small world properties if both L and C are bigger than the comparable metrics of the random graph \cite{watts1998collective}. 
+
+Table \ref{tab:small} shows a comparison between the observed values of average path length and transitivity, and the average path length and transitivity of four generated random graphs with the same number of nodes and edges. The simulation is repeated four times to ensure that comparison is not based on chance, but on consistent results.
+
+The simulations are made with the Erdos Renyi game. There are two ways to simulate a graph with this game. The first method has a pre-determined number of nodes and a given probability for the existence of an edge. The second method has a pre-determined number of nodes and a pre-determined number of edges, where each realized edge is chosen uniformly randomly from the set of possible edges, independent of each other edge. 
+
+From the table we can derive that the network has small world attributes. In each period, both the average path length (L) and the transitivity (C)  of the network are larger than the predicted values from the random graph simulations, which fits the definition of Watts and Strogatz \cite{watts1998collective} that in small world networks the observed average path length is larger than the random simulated average path length and the observed transitivity is larger than the random simulated transitivity.
+
+Concluding it can be said that the IETF is a small world network where most engineers are in a single large cluster, and this stays the same over all periods. These properties give a good context for the analysis of behavior and social status of the individuals within the IETF.
+
+\FloatBarrier
+\chapter{Four Models}
+Four models are described in this chapter, one for each hypothesis in \ref{sec:TandH}. The data used in each model differs slightly, but there are a number of overlaps with regards to control variables. The empirical considerations for these control variables will be explained first, then each model on its own will be presented, along with the results of the regression.
+
+\section{variables}
+\textit{Unlisted} is the variable that indicates that an author was obscured from the draft. This is the independent variable of which each model tries to estimate the effect on the independent variable. It is important to note that the causal link examined here aims to answer the question: How does a decrease in visibility affect different outcome variables? That is a different goal from aiming to answer the question: How do different independent variables explain the occurrence of a specific dependent variable? That means that the quality of the models is not expressed in terms of their goodness of fit, but in terms of the low variance in the error term. The Frish-Waugh-Lovell theorem states that in the case of perfectly independent random variables the estimation of a single variable is independent of the other variables and because of that, it is not necessary to specify a holistic model \cite{davidson2004econometric}. So only independent variables that are assumed to be non-orthogonal to unlisted and to the outcome variables will be included in the models.
+
+
+\subsection{startDate}
+\begin{figure}[h]
+\includegraphics[width=\textwidth]{etalPeriod} 
+\caption{Use of `Et al.' in different periods\label{fig:etalPeriod}}
+\end{figure}
+As chapter \ref{sec:socGraph} shows, the IETF changes over time. The network is not the only part of the context that changes. The use of \textit{`et al.'} changes over time as well. Figure \ref{etalPeriod}  shows the application of \textit{`et al.'} on drafts with more than two authors. Drafts with less then two authors have been left out because they do not run the risk of having author names obscured. The plot tells us two things: First, that there is an increase over time of submitted drafts by more than two authors. This decreases again after 2004. Second, the use of \textit{`et al.'} differs per year. In the first year, 1999, the use of et al. is not very common. It increases steadily until the start of 2001. Then it varies per year until it starts decreasing after 2004. The differences between periods, both in the shape of the network and in the nature of the drafts, is a reason to include the variable \textit{startDate} as a control in each model. \textit{StartDate} indicates either the date at which an author writes her first draft, or the date in which the first draft in a series of drafts is submitted.
+
+
+
+
+
+\subsection{startDegree}
+Another variable that confounds the relationship between \textit{unlisted} and the dependent variables is the very large correlation between number of authors on a draft and the chance of becoming obscured. The use of \textit{`et al.'} increases both in absolute and in relative terms with the number of authors on a draft, as is visible in Figure \ref{fig:etal} . If we could exclude the possibility that the number of co-authors is a function of personal preferences, the number of co-authors could be used as an instrumental variable to measure the pure effect of visibility on an authors' later network. It is difficult to make the case that this is actually the causal relation, because we cannot observe the process through which authors become co-authors and we have no observations on their preferences. 
+
+For individual submissions, meaning non-working group submissions, it would make no sense to assume that the number of co-authors is random. Individual submitters need to find others who are have interests in pursuing the same topic. How many co-authors they have is a function of the content of their topic and their ability to convince others of its relevance. These individual characteristics obviously matter for the outcome variable. For working group submissions it could be argued that there is a smaller effect of individual attributes on number of co-authors. Different working group chairs could have a random distributed preference for a certain number of authors that could drive this variable. This would still not exclude the possibility that some choose to join a draft based on the number of authors. So though it is possible to imagine a mechanism that is partially random in setting the starting degree of an author in a working group, it is still not possible to exclude the effect of personal preferences and attributes. So in every model, \textit{startDegree} is entered as an independent variable to control for this effect. 
+
+
+
+\label{sec:fourMod}
+\section{Exerting Effort}
+\label{sec:effortMod}
+The first hypothesis, formulated in section \ref{sec:effort} is:
+\begin{quote}
+\textit{Authors who are visible will exert more effort than authors who are invisible.}
+\end{quote}
+The hypothesis states that effort is a dependent variable of visibility as an author. Effort is not a directly observable variable, but the data provides a close approximation. Each draft goes through a number of revisions. The IETF administrative staff tended to copy-paste the author list from the first submission in a series. So when an author is invisible on the first draft, she is invisible on all other drafts in the series as well, given that she stays on as an author \cite{simcoe2011status}. And that is precisely where effort can be measured. The visibility of an author can affect their loyalty to the draft. Writing more revisions of a series is a clear sign of exerting effort. For an invisible author there is no benefit to revising the draft in terms of visibility, once they are invisible they stay invisible. To measure this effect, effort is operationalized as the ratio of revisions an author writes, to the net number of revisions that are written after an author joins the draft. 
+
+The control variables in this model are the date at which the author joins and a dummy that indicates whether the draft became an RFC. Together, these variables make up the following model:
+\begin{equation}
+\label{eq:effort}
+revision Ratio = \alpha + \beta_1 unlisted + \beta_2 rfc Dummy + \beta_3 start Date + \epsilon
+\end{equation}
+Where \textit{unlisted} is the variable that indicates whether an author was visible, or unlisted as an author.
+
+\subsection{Data}
+The model is tested on two sets. Both sets contain observations from 1999-2005, on non-first authors and only on authors who had more than one co-author. The first set contains working group authors, the second set contains non-working group authors. The unit of analysis in this test is author per draft, because the focus is on the effect of invisibility on behavior within a series of drafts. Table \ref{tab:effort} gives an overview of set that contains the combination of the first and the second set.
+
+\begin{table}[h]
+\csvautotabular{tables/effort.csv}
+\caption{model 1 Descriptive Statistics \label{tab:effort}}
+\end{table}
+
+\FloatBarrier
+\subsection{Results}
+The two tables below show the output of testing the model on the two different sets. There is a significant negative effect of being invisible on the ratio of revisions authors write in both groups, though this effect is larger in the set of working group authors than in the set of individual submitters.
+\begin{table}[h]
+\csvautotabular{tables/effortres1.csv}
+\caption{model 1 Working Group Authors \label{tab:effortres1}}
+\end{table}
+
+\begin{table}[h]
+\csvautotabular{tables/effortres2.csv}
+\caption{model 1 Individual Submitters \label{tab:effortres2}}
+\end{table}
+
+
+
+%Taking the net number rather then the total number is a correction for the possible effect that authors who join later are more likely to not become
+
+\FloatBarrier
+
+\section{Producing new Drafts}
+\label{sec:draft}
+The second hypothesis, which is stated in \ref{sec:prod}, is:
+\begin{quote}
+\textit{Authors who are invisible as an author on their first draft will have different tendencies in producing another draft in later periods than their visible counterparts}
+\end{quote}
+
+The effect of visibility on writing a new draft is tested through a simple logit\footnote{According to Anderson: ``Logistic regression analysis examines the influence of various factors on a dichotomous outcome by
+estimating the probability of the event?s occurrence. It does this by examining the relationship between
+one or more independent variables and the log odds of the dichotomous outcome by calculating changes
+in the log odds of the dependent as opposed to the dependent variable itself.'' \cite{anderson1982logistic}}regression. The number of new drafts an author writes is converted to a dummy variable that is one when an author has written one or more drafts after her first draft and zero if she never writes more than one draft. The regression tests whether there is a difference between the visible and the invisible groups with regards to the tendency to write at least one more draft. 
+
+The logit regression model has the following form:
+\begin{equation}
+new Draft = \alpha + \beta_1 unlisted+ \beta_2 rfcDummy+ \beta_3 start Date+ \beta_4 start Degree+ \epsilon  
+\end{equation}
+
+There are three control variables in this model, for three reasons. Rfc Dummy indicates whether an authors first draft became an RFC. This variable is included because the chance of a draft becoming an RFC is influenced by the visibility of its authors \cite{simcoe2011status}. The variable start date is included to correct for the differences in the organization throughout the years. Lastly, start Degree is included because the number of co-authors an engineer has on the first draft influences the chance of being invisible, while it can  also influence the chance of writing another draft.
+
+\subsection{Data}
+The model is tested three times. First, on the set of all non-first authors who enter the network between 1999 and 2003 and who have more than one co-author. Then, on two sub sets of this group, seperated based on working group membership. Table \ref{tab:draft} shows the different percentages of authors that have written at least one more draft after one, and after two years, split out by the visibility in the group.  
+\begin{table}[h] 
+\csvautotabular{tables/draft.csv}
+\caption{model 2 Descriptive Statistics \label{tab:draft}}
+\end{table}
+
+
+
+\subsection{Results}
+\begin{table}[h] 
+\csvautotabular{tables/draftres1.csv}
+\caption{model 2 All Authors \label{tab:draftres1}}
+\end{table}
+
+\begin{table}[h] 
+\csvautotabular{tables/draftres2wg.csv}
+\caption{model 2 Working Group Authors \label{tab:draftres2wg}}
+\end{table}
+
+\begin{table}[h] 
+\csvautotabular{tables/draftres2ind.csv}
+\caption{model 2 Individual Submitters \label{tab:draftres2ind}}
+\end{table}
+
+
+\FloatBarrier
+
+\section{Making new Connections}
+\label{sec:conmod}
+The third hypothesis, which is stated in \ref{sec:con}, is:
+\begin{quote}
+\textit{Authors whose contributions are less visible will make less new connections when writing a new draft than their more visible counterparts.}
+\end{quote}
+This hypothesis is tested with the following model:
+\begin{equation}
+connections = \alpha + \beta_1 unlisted+ \beta_2 rfcDum + \beta_3 startDegree+ \beta_4 startDate + \beta_5 confSum +\epsilon
+\end{equation}
+
+A new variable is added in this model: conference attendance, which is called 'confSum' in the model. The variable gives a count of the number of conferences an author has attended before writing the first draft.  
+
+\subsection{Data}
+The dataset on which this model is tested consists of authors who have written their first draft between 1999 and 2003, are not a first author and have written at least one new draft over te course of the following two years. It is the subset of the data used in \ref{sec:draft} that contains only authors who have written more than one draft. The model is tested three times: once on the full sub set, once just on the set of working group authors and once on the set of individual submitters.
+
+\subsection{Results}
+\begin{table}[h] 
+\csvautotabular{tables/conres1.csv}
+\caption{model 3 All Authors \label{tab:conres1}}
+\end{table}
+
+\begin{table}[h] 
+\csvautotabular{tables/conres2wg.csv}
+\caption{model 3 Working Group Authors\label{tab:conres2wg}}
+\end{table}
+
+\begin{table}[h] 
+\csvautotabular{tables/conres2ind.csv}
+\caption{model 3 Individual Submitters \label{tab:conres2ind}}
+\end{table}
+
+\FloatBarrier
+
+\section{Spanning Boundaries}
+\label{sec:bound}
+The fourth hypothesis, which is introduced in \ref{sec:con}, is:
+\begin{quote}
+\textit{Invisible authors are less likely to enter new working groups than visible authors.}
+\end{quote}
+The hypothesis is tested with the model:
+\begin{equation}
+newWG = \alpha + \beta_1 unlisted + \beta_2 startDate + \beta_3  startConstraint + \beta_4 confSum+ \epsilon
+\end{equation}
+Working group membership is the dependent variable in this model.  The hypothesis is tested by running a linear regression on two sets: The first sets contains working group author, the outcome variable is whether they publish again in another working group.The second set is individual submitters and the outcome variable is the number of new working groups they join. It is important to note that the group size changes as only authors who have written more than one draft can be analyzed in this regression. Model one shows that this creates a bias for including more invisible authors. 
+
+A new variable is added in this model: Network constraint. This variable measures the extent to which a the connections of a node's neighbors in a network are redundant. A high network network constraint means that the surrounding nodes have many connections among each other, but few with new nodes outside of the cluster. A low constraint means that the neighbors have many connections with new nodes. This connects the node indirectly to more other nodes than when its neighbors are only connected to each other.
+
+Network constraint is correlated with starting degree, which is correlated with visibility. This test measures the new groups an author enters. Constraint gives a good indication of the ease with which an author can enter new groups. Attending an IETF meeting is a way to serendipitously learn about new ideas and projects. Authors who attend have a higher chance of running into new ideas than authors who sit behind their laptop and read the email conversation of a single working group.
+
+\subsection{Data}
+The data in this test is the same as in \ref{sec:conmod}. 
+
+\subsection{Results}
+\begin{table}[h] 
+\csvautotabular{tables/boundreswg.csv}
+\caption{model 4 Working Group Members \label{tab:boundreswg}}
+\end{table}
+
+\begin{table}[h] 
+\csvautotabular{tables/boundresind.csv}
+\caption{model 4 Individual Submitters \label{tab:boundresind}}
+\end{table}
+
+\chapter{Discussion}
+In this chapter all models are discussed separately to provide the building blocks for the final concluding chapter.
+
+\section{Exerting Effort}
+Model one, stated in paragraph \ref{sec:effort} tested the effect visibility as an author has on the effort authors exert when writing a draft. This model differed in its setup from the other models in two ways: First, it had a different unit of analysis than the other models. Second, the model included all drafts over the period of 1999 to 2005, regardless of whether these where the first drafts authors wrote. In all tests authors there was a significant negative effect of being invisible on the number of revisions authors wrote per draft. 
+
+\section{Producing new Drafts}
+Model two, stated in paragraph \ref{sec:draft} tested the selection bias that results from only including authors who have written more than one draft. In the results, three things are noteworthy. First, the null hypothesis that there is no difference between visible and invisible authors is not rejected for the whole set of authors. When the groups are matched by working group membership, there is a significant result. Working group authors are slightly less likely to write another draft if they are invisible. Individual submitters on the other hand, are slightly more likely to write another draft. With a significance level of only 5\% this could be due to chance rather than a clear causal link between visibility and the need to write another draft. The different direction of the effect does explain why there are no significant results for the group as a whole and gives support for the choice to match observations based on working group membership.
+
+\section{Making new Connections}
+Model three, stated in paragraph \ref{sec:conmod} tested the effect of visibility on the number of new connections an author makes. The interesting thing to note here is the fact that the effect, even it is though  it is not significant in most tests,  goes in the opposite direction of what hypothesis three predicted. Rather than having fewer new connections, invisible authors have more new connections than their visible counterparts. This might be due to selection bias, as only those authors who decide to write another draft are included in the test set. These authors might have different preferences for making new connections than the authors who never write more than one draft. Working group authors show the largest and most significant effect after one year. This is also the group that has a lower tendency to write another draft after being invisible on the first one. This supports the assumption that the effect is due to selection bias.
+
+\section{Spanning Boundaries}
+Model four, stated in paragraph \ref{sec:bound} tested the chance of entering a new working group after being obscured as an author. In this test the null could not be rejected for working group authors, but for individual submitters there was a significant negative effect of being invisible on the chance of contributing to a working group when writing a second draft. This effect can be explained from the theory on reputation as an important resource when entering new groups. Working group authors are more likely to fall within the central, small world cluster than individual submitters. That increases the chance that they still build reputation while working on a draft, even when they are invisible on the official announcement. Individual authors, on the other hand, need the advertisement of a draft to become visible to the network, because they lack visibility on a working group mailing list, and when they fall outside of the central cluster, they also cannot benefit form word-to-mouth reputation building. Because the groups are matched, the difference in observed effect cannot be due to different preferences, the tests only compare within the set of working group authors and within the set of individual submitters.
+
+\chapter{Conclusion}
+Participants in open innovation communities act according to external incentives and are affected by random variations in reputation. That is the conclusion that can be drawn from the results, as they give support to three of the four hypotheses developed earlier. 
+
+The first hypothesis that is supported by the results is that authors exert less effort when they are not visible.  The number of revisions an author writes indicates the effort she puts into improving the end result. Visibility as an author gives spectators the chance to see how much effort an author exerts and how well this effort pays of. This makes writing more revisions rewarding, because it allows the author to showcase their tenacity and talent to a group of relevant peers. Visibility rewards exerting more effort. But it does more than that: it also punishes exerting less. An unobserved author has less reputation to lose when the end product is not perfect. Their good name is not tarnished by a strange typo or a carelessly naive expression. Theory predicts that transparency stimulates good behavior and the empirical results of this study support that. 
+
+The second hypothesis that is supported is the difference between visible and invisible authors in their propensity to write another draft. The significant positive effect of invisibility on writing another draft combined with the significant negative effect of contributing to a draft that becomes an RFC could indicate that there is a substitution effect with regards to the payoff a participant receives. If their primary intention for participating in the standard setting process of the IETF is to affect the standards that are produced, then achieving this goal by getting an ID to become an RFC means that they have received the payoff threshold they desired and can move on to other work. The same goes for a desired level of visibility or status; once this level is reached an author may have made the connections they needed and no longer exert effort to achieve this goal. 
+
+The third theory that is supported is the effect status has on an individual's ability to join a new working group. For authors who start as individual submitters it is harder to enter a new working group. Entering a new working group was defined earlier as becoming a co-author of a working group draft. Authorship is limited to five authors per draft, even when the number of engineers who contribute is much larger. Working group chairs are tasked with appointing the authors. This task can be difficult in two ways: First, when there are much more than five engineers who want to become an author. Second, when the opposite is the case and no engineers can be found to write a draft that was defined as a goal in the WG's charter. 
+
+In the first case chairs might rely on reputation when choosing authors from rich selection of candidates. The choice between a candidate with visible experience, or an author they know from their own working group, and a new candidate who lacks that reputation is a choice that runs the risk of being biased. Even when the chairs are not aware of this effect it can play a role in decreasing the number of invisible authors who write drafts with new working groups. 
+
+The second way in which invisibility can prevent engineers from spanning boundaries and writing protocols in new areas is that being invisible makes it harder to be found. Chairs who are looking for an author to help fulfill their WG's charter will think of names they know from adjacent fields, or ask their friends if they know any. A visible author is easier to find through this method, it is hard to be referred to when no one knows your name. 
+
+The findings show that invisible authors are less likely to author drafts in new working groups. This effect can be caused by active authors looking for a new project who miss out by lack of reputation, or passive authors who are never asked. In either case the lack of visibility hurts the opportunities an engineer has to span boundaries.
+
+Visibility influences the effort exerted within a project, the chance of starting a new project, and the propensity to span boundaries. These findings become more interesting when they combined with the knowledge that the IETF social network is a small world. Small world networks can function as a medium for information, they allow information to spread quickly across all nodes \cite{singh2010small}. The network is not the only medium through which members of the IETF receive information about other participants. The ID-announce list transmits information about authors to every node in the network, independent of their connection to others. This study allows us to observe the role of this official channel when we know that there is a great wealth of informal channels of communication available. The findings show that a reduction in visibility on the official channel has an effect, even in a small world.
+
+That is an interesting finding in a world where we applaud twitter revolutions and Facebook coups. This research indicates that the misinformation that regimes can spread, and the news they can keep of the public agenda, cannot be fought with just a viral messaging strategy. On a lighter note, this knowledge can also benefit marketers who rely too much on guerrilla actions to change the public's perception. Both for politics and for business more knowledge on information channels within communities is worthwhile to pursue.
+
+Open innovation is a special and beautiful form of production. Its transparency allows social scientists to observe human behavior on an unprecedented scale. Its products reshape the world as we know it. One aspect of research that this form of production opens up is the opportunity to observe both macro and micro effects at the same time. This direction has been explored mildly in this study, using an understanding of the social network as the backdrop for the analysis of individual behavior. Finding a thorough empirical strategy to fully exploit these possibilities will be an area of growth for social science, which can only try to keep up with the dynamic nature of the communities it tries to explain.
+
+Concluding it can be said that the small world of the IETF is a bazar where advertising matters, but where more research can be done to find out how important this is as a motivator for engineers who volunteer their time and energy to make the internet work better.
+
+\FloatBarrier
+\nocite{*}
+\bibliography{ThesisBib}
+\bibliographystyle{plain}
+
+\begin{appendices}
+\chapter{The Three Year Social Graph}
+\label{sec:graph}
+
+\begin{table}[h]
+\csvautotabular{tables/completeGraph.csv}
+\caption{Three Year Graph: Nodes perGraph and Sub-graph \label {tab:nod}}
+\end{table}
+Table \ref{tab:nod} shows that in the graph built up over a three year period there is a single cluster that is clearly the largest one throughout the network. Following the same reasoning as in \ref{sec:obs}, the largest cluster is considered to be the part of the network that is relevant. To extract the mean number of days participants are active, the nodes in this cluster are converted into a list of authors that can be used for the selection of observations. In this subset the entry date of an author is subtracted by the last date she is active. This together gives the length of time an author is active and from this metric the mean over the sub group is calculated to be 840 days.
+
+\end{appendices}
+
+
+\end{document}  
